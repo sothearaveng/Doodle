@@ -40,6 +40,7 @@ class MainActivity : ComponentActivity() {
 fun DoodleScreen(modifier: Modifier = Modifier) {
     // When any of these change, Compose redraws the screen by itself.
     val lines = remember { mutableStateListOf<Line>() }      // lines on the canvas
+    val undoneLines = remember {mutableStateListOf<Line>()} // lines deleted on undo
     var brushColor by remember { mutableStateOf(Color.Black) }
     var brushSize by remember { mutableFloatStateOf(10f) }
 
@@ -49,7 +50,16 @@ fun DoodleScreen(modifier: Modifier = Modifier) {
             onSizeChange = { newSize -> brushSize = newSize },
             brushColor = brushColor,
             onColorChange = { newColor -> brushColor = newColor },
-            onClear = { lines.clear() } // remove every line
+            canUndo = lines.isNotEmpty(),
+            canRedo =undoneLines.isNotEmpty(),
+            // Undo: move the newest line from "lines" to "undoneLines"
+            onUndo = {undoneLines.add(lines.removeAt(lines.lastIndex))},
+            // Redo: move it back
+            onRedo = {lines.add(undoneLines.removeAt(undoneLines.lastIndex))},
+            onClear = {
+                lines.clear() // remove every line
+                undoneLines.clear()
+            }
         )
 
         DrawingCanvas(
@@ -59,6 +69,7 @@ fun DoodleScreen(modifier: Modifier = Modifier) {
                 val newLine = Line(brushColor, brushSize)
                 newLine.points.add(point)
                 lines.add(newLine)
+                undoneLines.clear() // after drawing, the old Redo steps stop applying
             },
             // Finger moves: add the new point to the newest line.
             onDrawMove = { point -> lines.lastOrNull()?.points?.add(point) },

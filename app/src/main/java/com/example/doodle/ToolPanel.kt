@@ -40,6 +40,10 @@ fun ToolPanel(
     onSizeChange: (Float) -> Unit,
     brushColor: Color,
     onColorChange: (Color) -> Unit,
+    canUndo: Boolean,
+    canRedo: Boolean,
+    onUndo: () -> Unit,
+    onRedo: () -> Unit,
     onClear: () -> Unit
 ) {
     Column(
@@ -77,6 +81,10 @@ fun ToolPanel(
         // Row 3: action buttons
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             val smallPadding = PaddingValues(horizontal = 4.dp)
+            Button(onClick = onUndo, enabled = canUndo, contentPadding = smallPadding,
+                modifier = Modifier.weight(1f)) {Text("Undo")}
+            Button(onClick = onRedo, enabled = canRedo, contentPadding = smallPadding,
+                modifier = Modifier.weight(1f)) {Text("Redo")}
             Button(onClick = onClear, contentPadding = smallPadding,
                 modifier = Modifier.weight(1f)) { Text("Clear") }
         }
