@@ -6,12 +6,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,7 +39,8 @@ fun ToolPanel(
     brushSize: Float,
     onSizeChange: (Float) -> Unit,
     brushColor: Color,
-    onColorChange: (Color) -> Unit
+    onColorChange: (Color) -> Unit,
+    onClear: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -45,7 +48,7 @@ fun ToolPanel(
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // Row 1: brush size slider.
+        // Row 1: brush size slider
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(text = "Size: ${brushSize.toInt()}", modifier = Modifier.width(72.dp))
             Slider(
@@ -56,7 +59,7 @@ fun ToolPanel(
             )
         }
 
-        // Row 2: one round button per color. The chosen color gets a grey ring.
+        // Row 2: one round button per color. The chosen color gets a grey ring
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (color in colorChoices) {
                 val ringWidth = if (color == brushColor) 4.dp else 0.dp
@@ -69,6 +72,13 @@ fun ToolPanel(
                         .clickable { onColorChange(color) }
                 )
             }
+        }
+
+        // Row 3: action buttons
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val smallPadding = PaddingValues(horizontal = 4.dp)
+            Button(onClick = onClear, contentPadding = smallPadding,
+                modifier = Modifier.weight(1f)) { Text("Clear") }
         }
     }
 }

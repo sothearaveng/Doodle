@@ -38,7 +38,6 @@ class MainActivity : ComponentActivity() {
 // The whole screen: the tool panel on top and the drawing area below.
 @Composable
 fun DoodleScreen(modifier: Modifier = Modifier) {
-    // ----- The app's memory ("state") -----
     // When any of these change, Compose redraws the screen by itself.
     val lines = remember { mutableStateListOf<Line>() }      // lines on the canvas
     var brushColor by remember { mutableStateOf(Color.Black) }
@@ -49,7 +48,8 @@ fun DoodleScreen(modifier: Modifier = Modifier) {
             brushSize = brushSize,
             onSizeChange = { newSize -> brushSize = newSize },
             brushColor = brushColor,
-            onColorChange = { newColor -> brushColor = newColor }
+            onColorChange = { newColor -> brushColor = newColor },
+            onClear = { lines.clear() } // remove every line
         )
 
         DrawingCanvas(
