@@ -43,6 +43,7 @@ fun DoodleScreen(modifier: Modifier = Modifier) {
     val undoneLines = remember {mutableStateListOf<Line>()} // lines deleted on undo
     var brushColor by remember { mutableStateOf(Color.Black) }
     var brushSize by remember { mutableFloatStateOf(10f) }
+    var mirrorOn by remember { mutableStateOf(false) }
 
     Column(modifier = modifier.fillMaxSize()) {
         ToolPanel(
@@ -50,6 +51,8 @@ fun DoodleScreen(modifier: Modifier = Modifier) {
             onSizeChange = { newSize -> brushSize = newSize },
             brushColor = brushColor,
             onColorChange = { newColor -> brushColor = newColor },
+            mirrorOn = mirrorOn,
+            onMirrorClick = { mirrorOn = !mirrorOn }, // switch on/off
             canUndo = lines.isNotEmpty(),
             canRedo =undoneLines.isNotEmpty(),
             // Undo: move the newest line from "lines" to "undoneLines"
@@ -64,9 +67,10 @@ fun DoodleScreen(modifier: Modifier = Modifier) {
 
         DrawingCanvas(
             lines = lines,
+            showMirrorGuide = mirrorOn,
             // Finger touches down: start a new line with the current brush.
             onDrawStart = { point ->
-                val newLine = Line(brushColor, brushSize)
+                val newLine = Line(brushColor, brushSize, mirrorOn)
                 newLine.points.add(point)
                 lines.add(newLine)
                 undoneLines.clear() // after drawing, the old Redo steps stop applying

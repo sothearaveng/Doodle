@@ -14,10 +14,11 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.input.pointer.pointerInput
 
 // One line the user drew should have color, thickness, and points that the finger passed through
-class Line(val color: Color, val width: Float) {
+class Line(val color: Color, val width: Float, val mirrored: Boolean) {
     val points = mutableStateListOf<Offset>()
 }
 
@@ -25,6 +26,7 @@ class Line(val color: Color, val width: Float) {
 @Composable
 fun DrawingCanvas(
     lines: List<Line>,
+    showMirrorGuide: Boolean,
     onDrawStart: (Offset) -> Unit,
     onDrawMove: (Offset) -> Unit,
     modifier: Modifier = Modifier
@@ -43,9 +45,22 @@ fun DrawingCanvas(
                 )
             }
     ) {
+        // A line down the middle to show where Mirror mode reflects
+        if (showMirrorGuide) {
+            drawLine(
+                color = Color.LightGray,
+                start = Offset(size.width / 2, 0f),
+                end = Offset(size.width / 2, size.height),
+                strokeWidth = 2f
+            )
+        }
+
         // Draw every line made and stay recorded
         for (line in lines) {
             drawOneLine(line)
+            if (line.mirrored) {
+                scale(scaleX = -1f, scaleY = 1f) { drawOneLine(line) }
+            }
         }
     }
 }

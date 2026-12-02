@@ -40,6 +40,8 @@ fun ToolPanel(
     onSizeChange: (Float) -> Unit,
     brushColor: Color,
     onColorChange: (Color) -> Unit,
+    mirrorOn: Boolean,
+    onMirrorClick: () -> Unit,
     canUndo: Boolean,
     canRedo: Boolean,
     onUndo: () -> Unit,
@@ -85,6 +87,8 @@ fun ToolPanel(
                 modifier = Modifier.weight(1f)) {Text("Undo")}
             Button(onClick = onRedo, enabled = canRedo, contentPadding = smallPadding,
                 modifier = Modifier.weight(1f)) {Text("Redo")}
+            Button(onClick = onMirrorClick, contentPadding = smallPadding,
+                modifier = Modifier.weight(1f)) { Text(if (mirrorOn) "Mirror ✓" else "Mirror") }
             Button(onClick = onClear, contentPadding = smallPadding,
                 modifier = Modifier.weight(1f)) { Text("Clear") }
         }
