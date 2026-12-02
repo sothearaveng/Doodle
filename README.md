@@ -25,7 +25,7 @@ You need a computer with **Android Studio** (free from Google).
 
 1. Download and install Android Studio from https://developer.android.com/studio
 2. Download this project: click the green **Code** button at the top of this page, then **Download ZIP**. Unzip it.
-3. Open Android Studio and choose **Open**. Pick the unzipped **Doodle** folder.
+3. Open Android Studio and choose **Open**. Pick the unzipped **Doodle-main** folder.
 4. Wait until the bar at the bottom stops loading. The first time can take a few minutes.
 5. At the top, pick a phone from the device list (for example **Medium Phone**).
 6. Click the green **Run** button (the triangle). A phone appears on screen with the app.
@@ -36,8 +36,8 @@ To draw on the pretend phone, click and drag with your mouse.
 
 ## How the app is built
 
-The app is written in **Kotlin** using **Jetpack Compose**,
-It has small files:
+The app is written in **Kotlin** using **Jetpack Compose**.
+It has three small files:
 
 | File | Description                                                                                              |
 | --- |----------------------------------------------------------------------------------------------------------|
